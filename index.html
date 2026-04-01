@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- ============================================================
+       META & SEO BASIC
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan – Andika & Dewi | 12 Juli 2026</title>
+  <meta name="description" content="Dengan penuh rasa syukur, kami mengundang Anda untuk hadir di momen istimewa pernikahan kami." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph (untuk preview WhatsApp / media sosial) -->
+  <meta property="og:title" content="Undangan Pernikahan Andika & Dewi" />
+  <meta property="og:description" content="12 Juli 2026 — Ballroom Grand Nusantara, Jakarta" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?w=800" />
+
+  <!-- ============================================================
+       GOOGLE FONTS — Cormorant Garamond (serif) + DM Sans (sans)
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES — Palet warna utama & tipografi
+       ============================================================ */
+    :root {
+      --sky:      #b8d4e8;   /* biru langit lembut */
+      --cloud:    #e8f2f8;   /* biru awan sangat terang */
+      --cream:    #faf8f5;   /* krem hangat untuk background utama */
+      --stone:    #8a9ba8;   /* abu-biru untuk teks sekunder */
+      --ink:      #2c3e4a;   /* biru gelap untuk teks utama */
+      --gold:     #c9a96e;   /* aksen emas lembut */
+      --white:    #ffffff;
+
+      --serif:    'Cormorant Garamond', Georgia, serif;
+      --sans:     'DM Sans', sans-serif;
+
+      --radius:   12px;
+      --shadow:   0 8px 40px rgba(44,62,74,.10);
+      --shadow-sm:0 2px 12px rgba(44,62,74,.08);
+
+      --transition: .6s cubic-bezier(.25,.46,.45,.94);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       UTILITY — Animasi scroll masuk (dipakai JS Intersection Observer)
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Variasi delay stagger untuk elemen berderet */
+    .reveal-d1 { transition-delay: .1s; }
+    .reveal-d2 { transition-delay: .2s; }
+    .reveal-d3 { transition-delay: .3s; }
+    .reveal-d4 { transition-delay: .4s; }
+
+    /* ============================================================
+       COVER — Layar pembuka full-screen dengan fade animasi
+       ============================================================ */
+    #cover {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--cloud);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+    #cover.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* Ornamen lingkaran dekoratif di cover */
+    #cover::before {
+      content: '';
+      position: absolute;
+      width: 420px; height: 420px;
+      border: 1px solid var(--sky);
+      border-radius: 50%;
+      animation: pulse-ring 3s ease-in-out infinite;
+    }
+    #cover::after {
+      content: '';
+      position: absolute;
+      width: 320px; height: 320px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      opacity: .5;
+      animation: pulse-ring 3s ease-in-out 1s infinite;
+    }
+
+    @keyframes pulse-ring {
+      0%,100% { transform: scale(1);   opacity: .5; }
+      50%      { transform: scale(1.05);opacity: 1;  }
+    }
+
+    /* Animasi fade-in teks cover */
+    .cover-subtitle {
+      font-family: var(--sans);
+      font-size: .8rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 1.2rem;
+      animation: fadeUp .8s ease .3s both;
+    }
+    .cover-names {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--ink);
+      animation: fadeUp .8s ease .5s both;
+    }
+    .cover-names span { color: var(--gold); font-style: italic; }
+    .cover-amp {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem,5vw,3rem);
+      font-style: italic;
+      color: var(--sky);
+      display: block;
+      margin: .2rem 0;
+    }
+    .cover-date {
+      font-family: var(--sans);
+      font-size: .85rem;
+      letter-spacing: .2em;
+      color: var(--stone);
+      margin-top: 1rem;
+      animation: fadeUp .8s ease .7s both;
+    }
+    .cover-btn {
+      margin-top: 2.5rem;
+      padding: .85rem 2.8rem;
+      background: var(--ink);
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: .8rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      animation: fadeUp .8s ease .9s both;
+      transition: background .3s, transform .2s;
+    }
+    .cover-btn:hover { background: var(--gold); transform: translateY(-2px); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       NAVIGASI STICKY — Tersembunyi saat cover tampil
+       ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      background: rgba(250,248,245,.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 0 rgba(44,62,74,.08);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .5s ease;
+    }
+    #navbar.visible { opacity: 1; pointer-events: auto; }
+
+    #navbar a {
+      font-size: .75rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--stone);
+      transition: color .3s;
+    }
+    #navbar a:hover { color: var(--gold); }
+
+    /* ============================================================
+       TOMBOL MUSIK — Fixed di pojok bawah kanan
+       ============================================================ */
+    #music-btn {
+      position: fixed;
+      bottom: 1.5rem; right: 1.5rem;
+      z-index: 600;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transition: opacity .5s, background .3s, transform .2s;
+    }
+    #music-btn.visible { opacity: 1; }
+    #music-btn:hover { background: var(--gold); transform: scale(1.1); }
+    /* Animasi berputar saat musik aktif */
+    #music-btn.playing { animation: spin-slow 4s linear infinite; }
+    @keyframes spin-slow {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       WRAPPER KONTEN UTAMA
+       ============================================================ */
+    #main-content { padding-top: 0; }
+
+    /* ============================================================
+       SECTION HERO — Foto besar + nama pasangan
+       ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      background: linear-gradient(180deg, var(--cloud) 0%, var(--cream) 60%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Dekorasi bunga di pojok (CSS-only) */
+    #hero::before {
+      content: '✦';
+      position: absolute;
+      top: 6rem; left: 2rem;
+      font-size: 4rem;
+      color: var(--sky);
+      opacity: .3;
+    }
+    #hero::after {
+      content: '✦';
+      position: absolute;
+      bottom: 4rem; right: 2rem;
+      font-size: 2.5rem;
+      color: var(--gold);
+      opacity: .25;
+    }
+
+    .hero-eyebrow {
+      font-size: .75rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 1.5rem;
+    }
+    .hero-names {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .hero-names .amp {
+      font-style: italic;
+      color: var(--sky);
+      display: block;
+      font-size: .6em;
+      margin: .2em 0;
+    }
+    .hero-names .bride { color: var(--gold); }
+
+    .hero-photo-frame {
+      margin: 2.5rem auto;
+      width: min(320px, 80vw);
+      height: min(320px, 80vw);
+      border-radius: 50%;
+      overflow: hidden;
+      border: 6px solid var(--white);
+      box-shadow: var(--shadow);
+    }
+    .hero-photo-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 8s ease;
+    }
+    .hero-photo-frame:hover img { transform: scale(1.08); }
+
+    .hero-date-block {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .hero-date-block .divider {
+      width: 48px; height: 1px;
+      background: var(--sky);
+    }
+    .hero-date-text {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--stone);
+    }
+
+    /* ============================================================
+       DIVIDER ORNAMENTAL — dipakai antar section
+       ============================================================ */
+    .ornament-divider {
+      text-align: center;
+      padding: 2.5rem 0;
+      color: var(--sky);
+      font-size: 1.2rem;
+      letter-spacing: .5em;
+      opacity: .6;
+    }
+
+    /* ============================================================
+       SECTION UMUM — Padding dan lebar max container
+       ============================================================ */
+    section { padding: 5rem 1.5rem; }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: .7rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 300;
+      text-align: center;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-body {
+      font-size: .95rem;
+      color: var(--stone);
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ============================================================
+       SECTION MEMPELAI — Profil dua orang
+       ============================================================ */
+    #couple { background: var(--cloud); }
+
+    .couple-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 2rem;
+      align-items: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .couple-card { text-align: center; }
+    .couple-photo {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 1.25rem;
+      border: 4px solid var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+    .couple-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .couple-card h3 {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: .3rem;
+    }
+    .couple-card .couple-role {
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+    .couple-card .couple-parents {
+      font-size: .85rem;
+      color: var(--stone);
+      margin-top: .5rem;
+      line-height: 1.5;
+    }
+
+    .couple-middle-amp {
+      font-family: var(--serif);
+      font-size: 4rem;
+      font-style: italic;
+      color: var(--sky);
+      text-align: center;
+    }
+
+    /* ============================================================
+       SECTION COUNTDOWN — Penghitung mundur dinamis
+       ============================================================ */
+    #countdown { background: var(--ink); color: var(--white); }
+    #countdown .section-label { color: var(--sky); }
+    #countdown .section-title { color: var(--white); }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: clamp(1rem, 4vw, 3rem);
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .countdown-box {
+      text-align: center;
+      min-width: 90px;
+    }
+    .countdown-num {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--gold);
+    }
+    .countdown-label {
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-top: .4rem;
+    }
+    .countdown-sep {
+      font-family: var(--serif);
+      font-size: 3rem;
+      color: var(--sky);
+      opacity: .3;
+      align-self: flex-start;
+      padding-top: .3rem;
+    }
+
+    /* ============================================================
+       SECTION CERITA CINTA
+       ============================================================ */
+    #story { background: var(--cream); }
+
+    .story-text {
+      font-family: var(--serif);
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      font-style: italic;
+      line-height: 1.9;
+      color: var(--stone);
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .story-quote-mark {
+      font-family: var(--serif);
+      font-size: 6rem;
+      line-height: 0;
+      color: var(--sky);
+      opacity: .3;
+      display: block;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ============================================================
+       SECTION TIMELINE
+       ============================================================ */
+    #timeline { background: var(--cloud); }
+
+    .timeline-list {
+      position: relative;
+      max-width: 560px;
+      margin: 0 auto;
+      padding-left: 2rem;
+    }
+    /* Garis vertikal */
+    .timeline-list::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--sky), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 2.5rem 2rem;
+    }
+    /* Titik di garis */
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -5px; top: .5rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .timeline-year {
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .3rem;
+    }
+    .timeline-item h4 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: .3rem;
+    }
+    .timeline-item p {
+      font-size: .88rem;
+      color: var(--stone);
+    }
+
+    /* ============================================================
+       SECTION GALERI — Grid foto + Lightbox
+       ============================================================ */
+    #gallery { background: var(--cream); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .75rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: zoom-in;
+      box-shadow: var(--shadow-sm);
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+
+    /* Item pertama lebih besar (span 2 baris & kolom) */
+    .gallery-item:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    /* LIGHTBOX — Modal foto full */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(44,62,74,.95);
+      align-items: center;
+      justify-content: center;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 80px rgba(0,0,0,.5);
+    }
+    #lightbox-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      color: var(--white);
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+      opacity: .7;
+      transition: opacity .2s;
+    }
+    #lightbox-close:hover { opacity: 1; }
+    #lightbox-prev, #lightbox-next {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      color: var(--white);
+      font-size: 2.5rem;
+      cursor: pointer;
+      opacity: .5;
+      transition: opacity .2s;
+      background: none; border: none;
+      padding: 1rem;
+    }
+    #lightbox-prev { left: 1rem; }
+    #lightbox-next { right: 1rem; }
+    #lightbox-prev:hover, #lightbox-next:hover { opacity: 1; }
+
+    /* ============================================================
+       SECTION ACARA — Info waktu & tempat
+       ============================================================ */
+    #event { background: var(--cloud); }
+
+    .event-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .event-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--sky);
+    }
+    .event-card .event-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .event-card h3 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: .5rem;
+    }
+    .event-card p {
+      font-size: .87rem;
+      color: var(--stone);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       SECTION MAPS — Google Maps embed
+       ============================================================ */
+    #maps { background: var(--cream); }
+
+    .maps-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      height: 380px;
+    }
+    .maps-wrapper iframe {
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* ============================================================
+       SECTION RSVP — Form konfirmasi kehadiran
+       ============================================================ */
+    #rsvp { background: var(--ink); }
+    #rsvp .section-label  { color: var(--sky); }
+    #rsvp .section-title  { color: var(--white); }
+    #rsvp .section-body   { color: var(--sky); opacity: .8; }
+
+    .rsvp-form {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    /* Style input, select, dan textarea */
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group label {
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--sky);
+      opacity: .8;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: .9rem 1.2rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(184,212,232,.2);
+      border-radius: var(--radius);
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .3s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,.3); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group select option { background: var(--ink); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    /* Error state pada validasi */
+    .form-group input.error,
+    .form-group select.error { border-color: #e07070; }
+    .form-error {
+      font-size: .75rem;
+      color: #e07070;
+      display: none;
+    }
+    .form-error.show { display: block; }
+
+    .rsvp-submit {
+      padding: 1rem;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background .3s, transform .2s;
+      margin-top: .5rem;
+    }
+    .rsvp-submit:hover { background: var(--sky); transform: translateY(-2px); }
+
+    /* Pesan sukses setelah kirim */
+    #rsvp-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      color: var(--sky);
+    }
+    #rsvp-success h3 {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: .75rem;
+      color: var(--white);
+    }
+
+    /* ============================================================
+       SECTION UCAPAN / WISHES
+       ============================================================ */
+    #wishes { background: var(--cream); }
+
+    .wishes-list {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .wish-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border-left: 3px solid var(--sky);
+    }
+    .wish-name {
+      font-weight: 500;
+      font-size: .85rem;
+      color: var(--ink);
+      margin-bottom: .4rem;
+    }
+    .wish-text {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--stone);
+    }
+
+    /* ============================================================
+       SECTION SHARE WHATSAPP
+       ============================================================ */
+    #share { background: var(--cloud); text-align: center; }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      padding: 1rem 2.5rem;
+      background: #25D366;
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: .85rem;
+      font-weight: 500;
+      border-radius: 50px;
+      transition: background .3s, transform .2s;
+      box-shadow: 0 4px 20px rgba(37,211,102,.3);
+      margin-top: 1.5rem;
+    }
+    .wa-btn:hover { background: #1ebe5d; transform: translateY(-2px); }
+    .wa-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: var(--ink);
+      color: var(--sky);
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+    footer .footer-names {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+    footer p {
+      font-size: .8rem;
+      opacity: .5;
+    }
+
+    /* ============================================================
+       RESPONSIVE — Penyesuaian layout untuk layar kecil
+       ============================================================ */
+    @media (max-width: 640px) {
+      #navbar { gap: 1rem; flex-wrap: wrap; padding: .75rem 1rem; }
+      #navbar a { font-size: .65rem; }
+
+      .couple-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .couple-middle-amp { font-size: 2.5rem; }
+
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:first-child {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+
+      #cover::before { width: 280px; height: 280px; }
+      #cover::after  { width: 200px; height: 200px; }
+
+      .countdown-sep { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       AUDIO — Musik latar (autoplay butuh interaksi user)
+       ============================================================ -->
+  <audio id="bg-music" loop preload="none">
+    <!-- Ganti src dengan URL musik pilihan Anda -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ============================================================
+       COVER PEMBUKA
+       ============================================================ -->
+  <div id="cover" role="dialog" aria-label="Layar pembuka undangan">
+    <p class="cover-subtitle">Undangan Pernikahan</p>
+    <h1 class="cover-names">
+      <span>Andika</span>
+      <span class="cover-amp">&amp;</span>
+      <span>Dewi</span>
+    </h1>
+    <p class="cover-date">Sabtu, 12 Juli 2026</p>
+    <button class="cover-btn" id="open-invite" aria-label="Buka undangan">
+      Buka Undangan ✦
+    </button>
+  </div>
+
+  <!-- ============================================================
+       NAVIGASI STICKY
+       ============================================================ -->
+  <nav id="navbar" aria-label="Navigasi utama">
+    <a href="#couple">Kami</a>
+    <a href="#countdown">Hitung Mundur</a>
+    <a href="#story">Cerita</a>
+    <a href="#gallery">Galeri</a>
+    <a href="#event">Acara</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- ============================================================
+       TOMBOL MUSIK (muncul setelah cover ditutup)
+       ============================================================ -->
+  <button id="music-btn" aria-label="Play/Pause musik" title="Musik">🎵</button>
+
+  <!-- ============================================================
+       KONTEN UTAMA
+       ============================================================ -->
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section id="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="hero-eyebrow reveal">Dengan penuh rasa syukur, kami mengundang Anda</p>
+        <h2 id="hero-title" class="hero-names reveal reveal-d1">
+          Andika
+          <span class="amp">&amp;</span>
+          <span class="bride">Dewi</span>
+        </h2>
+        <div class="hero-photo-frame reveal reveal-d2">
+          <img
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?w=640&auto=format"
+            alt="Foto Andika dan Dewi"
+            loading="lazy"
+          />
+        </div>
+        <div class="hero-date-block reveal reveal-d3">
+          <span class="divider"></span>
+          <span class="hero-date-text">Sabtu, 12 Juli 2026</span>
+          <span class="divider"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider reveal">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <!-- SECTION MEMPELAI -->
+    <section id="couple" aria-labelledby="couple-title">
+      <div class="container">
+        <p class="section-label reveal">Mempelai</p>
+        <h2 id="couple-title" class="section-title reveal reveal-d1">
+          Dua Jiwa, <em>Satu Hati</em>
+        </h2>
+        <div class="couple-grid">
+          <div class="couple-card reveal">
+            <div class="couple-photo">
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=320&auto=format"
+                alt="Foto Andika"
+                loading="lazy"
+              />
+            </div>
+            <h3>Andika Pratama</h3>
+            <p class="couple-role">Putra Pertama</p>
+            <p class="couple-parents">Bapak Ahmad Fauzi<br/>& Ibu Sri Mulyani</p>
+          </div>
+          <div class="couple-middle-amp reveal reveal-d2">&amp;</div>
+          <div class="couple-card reveal reveal-d3">
+            <div class="couple-photo">
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=320&auto=format"
+                alt="Foto Dewi"
+                loading="lazy"
+              />
+            </div>
+            <h3>Dewi Amalia Putri</h3>
+            <p class="couple-role">Putri Kedua</p>
+            <p class="couple-parents">Bapak Hendra Wijaya<br/>& Ibu Dewi Santoso</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION COUNTDOWN -->
+    <section id="countdown" aria-labelledby="countdown-title">
+      <div class="container">
+        <p class="section-label reveal">Menghitung Hari</p>
+        <h2 id="countdown-title" class="section-title reveal reveal-d1">
+          Hari Istimewa Kami
+        </h2>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="countdown-box reveal reveal-d1">
+            <div class="countdown-num" id="cd-days">00</div>
+            <div class="countdown-label">Hari</div>
+          </div>
+          <div class="countdown-sep reveal reveal-d2">:</div>
+          <div class="countdown-box reveal reveal-d2">
+            <div class="countdown-num" id="cd-hours">00</div>
+            <div class="countdown-label">Jam</div>
+          </div>
+          <div class="countdown-sep reveal reveal-d3">:</div>
+          <div class="countdown-box reveal reveal-d3">
+            <div class="countdown-num" id="cd-minutes">00</div>
+            <div class="countdown-label">Menit</div>
+          </div>
+          <div class="countdown-sep reveal reveal-d4">:</div>
+          <div class="countdown-box reveal reveal-d4">
+            <div class="countdown-num" id="cd-seconds">00</div>
+            <div class="countdown-label">Detik</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider reveal">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <!-- SECTION CERITA CINTA -->
+    <section id="story" aria-labelledby="story-title">
+      <div class="container">
+        <p class="section-label reveal">Cerita Kami</p>
+        <h2 id="story-title" class="section-title reveal reveal-d1">
+          Bagaimana Semua <em>Bermula</em>
+        </h2>
+        <div class="reveal reveal-d2">
+          <span class="story-quote-mark">"</span>
+          <p class="story-text">
+            Pertama kali kami bertemu di sebuah kedai kopi kecil di sudut kota,
+            ketika hujan turun deras dan kami berdua terlambat untuk acara yang sama.
+            Percakapan singkat itu berubah menjadi jam-jam panjang penuh tawa,
+            dan tanpa kami sadari, hati kami pun saling menemukan jalannya.
+            <br/><br/>
+            Tiga tahun berjalan bersama, kami belajar bahwa cinta bukan hanya
+            tentang momen indah, tetapi tentang memilih satu sama lain
+            di setiap hari yang biasa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION TIMELINE -->
+    <section id="timeline" aria-labelledby="timeline-title">
+      <div class="container">
+        <p class="section-label reveal">Perjalanan Kami</p>
+        <h2 id="timeline-title" class="section-title reveal reveal-d1">
+          Setiap Langkah <em>Menuju Kamu</em>
+        </h2>
+        <div class="timeline-list">
+          <div class="timeline-item reveal">
+            <p class="timeline-year">Maret 2022</p>
+            <h4>Pertemuan Pertama</h4>
+            <p>Takdir mempertemukan kami di sebuah kedai kopi di Jakarta Selatan. Sebuah percakapan yang mengubah segalanya.</p>
+          </div>
+          <div class="timeline-item reveal reveal-d1">
+            <p class="timeline-year">Agustus 2022</p>
+            <h4>Resmi Berpacaran</h4>
+            <p>Di tepi danau saat senja, Andika mengungkapkan perasaannya dan Dewi menjawab dengan senyuman.</p>
+          </div>
+          <div class="timeline-item reveal reveal-d2">
+            <p class="timeline-year">Desember 2023</p>
+            <h4>Lamaran</h4>
+            <p>Di hadapan keluarga tercinta, Andika melamar Dewi dengan cincin warisan keluarga yang penuh makna.</p>
+          </div>
+          <div class="timeline-item reveal reveal-d3">
+            <p class="timeline-year">Juli 2026</p>
+            <h4>Hari Pernikahan ✦</h4>
+            <p>Momen yang dinantikan tiba. Kami meminta doa dan restu kehadiran Anda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION GALERI -->
+    <section id="gallery" aria-labelledby="gallery-title">
+      <div class="container" style="max-width:900px">
+        <p class="section-label reveal">Galeri</p>
+        <h2 id="gallery-title" class="section-title reveal reveal-d1">
+          Momen <em>Bersama</em>
+        </h2>
+        <!-- data-src dipakai lightbox untuk memuat gambar besar -->
+        <div class="gallery-grid">
+          <div class="gallery-item reveal" data-index="0">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=640&auto=format" alt="Foto 1" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal reveal-d1" data-index="1">
+            <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=400&auto=format" alt="Foto 2" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal reveal-d2" data-index="2">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=400&auto=format" alt="Foto 3" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal reveal-d2" data-index="3">
+            <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=400&auto=format" alt="Foto 4" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal reveal-d3" data-index="4">
+            <img src="https://images.unsplash.com/photo-1529634597503-139d3726fed5?w=400&auto=format" alt="Foto 5" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION INFO ACARA -->
+    <section id="event" aria-labelledby="event-title">
+      <div class="container">
+        <p class="section-label reveal">Acara</p>
+        <h2 id="event-title" class="section-title reveal reveal-d1">
+          Rangkaian <em>Acara</em>
+        </h2>
+        <div class="event-cards">
+          <div class="event-card reveal">
+            <div class="event-icon">💍</div>
+            <h3>Akad Nikah</h3>
+            <p>Sabtu, 12 Juli 2026<br/>08.00 – 10.00 WIB<br/><br/>Masjid Al-Hikmah<br/>Jl. Sudirman No. 88, Jakarta</p>
+          </div>
+          <div class="event-card reveal reveal-d1">
+            <div class="event-icon">🥂</div>
+            <h3>Resepsi</h3>
+            <p>Sabtu, 12 Juli 2026<br/>11.00 – 14.00 WIB<br/><br/>Ballroom Grand Nusantara<br/>Jl. Thamrin No. 12, Jakarta</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION MAPS -->
+    <section id="maps" aria-labelledby="maps-title">
+      <div class="container">
+        <p class="section-label reveal">Lokasi</p>
+        <h2 id="maps-title" class="section-title reveal reveal-d1">Venue <em>Pernikahan</em></h2>
+        <div class="maps-wrapper reveal reveal-d2">
+          <!-- Ganti src dengan embed URL Google Maps lokasi sesungguhnya -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d106.82143291476765!3d-6.200000195522829!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x3d2ad6e1e0e9bcc8!2sGrand%20Indonesia%20Shopping%20Town!5e0!3m2!1sen!2sid!4v1680000000000!5m2!1sen!2sid"
+            title="Lokasi Venue Pernikahan"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION RSVP -->
+    <section id="rsvp" aria-labelledby="rsvp-title">
+      <div class="container">
+        <p class="section-label reveal">Konfirmasi</p>
+        <h2 id="rsvp-title" class="section-title reveal reveal-d1">
+          Konfirmasi <em>Kehadiran</em>
+        </h2>
+        <p class="section-body reveal reveal-d2">
+          Mohon konfirmasi kehadiran Anda paling lambat 1 Juli 2026.
+          Kehadiran Anda adalah hadiah terindah bagi kami.
+        </p>
+
+        <!-- FORM RSVP — validasi dilakukan di JS -->
+        <form class="rsvp-form reveal reveal-d3" id="rsvp-form" novalidate>
+
+          <div class="form-group">
+            <label for="rsvp-name">Nama Lengkap *</label>
+            <input type="text" id="rsvp-name" name="name" placeholder="Masukkan nama Anda" />
+            <span class="form-error" id="err-name">Nama wajib diisi</span>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvp-phone">Nomor WhatsApp</label>
+            <input type="tel" id="rsvp-phone" name="phone" placeholder="0812xxxx" />
+          </div>
+
+          <div class="form-group">
+            <label for="rsvp-attend">Konfirmasi Kehadiran *</label>
+            <select id="rsvp-attend" name="attend">
+              <option value="">— Pilih —</option>
+              <option value="hadir">✓ Saya akan hadir</option>
+              <option value="tidak">✗ Tidak dapat hadir</option>
+              <option value="mungkin">? Mungkin hadir</option>
+            </select>
+            <span class="form-error" id="err-attend">Pilih konfirmasi kehadiran</span>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvp-guests">Jumlah Tamu</label>
+            <select id="rsvp-guests" name="guests">
+              <option value="1">1 orang</option>
+              <option value="2" selected>2 orang</option>
+              <option value="3">3 orang</option>
+              <option value="4">4 orang</option>
+              <option value="5+">5+ orang</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvp-message">Ucapan & Doa</label>
+            <textarea id="rsvp-message" name="message" placeholder="Tulis ucapan selamat untuk kami…"></textarea>
+          </div>
+
+          <button type="submit" class="rsvp-submit">Kirim Konfirmasi</button>
+        </form>
+
+        <!-- Pesan sukses setelah form terkirim -->
+        <div id="rsvp-success">
+          <h3>Terima Kasih 🌸</h3>
+          <p style="color:var(--sky);">Konfirmasi Anda telah kami terima. Kami sangat menantikan kehadiran Anda.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION UCAPAN (ditampilkan dari RSVP yang masuk) -->
+    <section id="wishes" aria-labelledby="wishes-title">
+      <div class="container">
+        <p class="section-label reveal">Ucapan</p>
+        <h2 id="wishes-title" class="section-title reveal reveal-d1">
+          Doa & <em>Ucapan</em>
+        </h2>
+        <div class="wishes-list" id="wishes-list">
+          <!-- Ucapan dummy — akan diisi oleh JS / backend -->
+          <div class="wish-card reveal">
+            <p class="wish-name">Budi Santoso</p>
+            <p class="wish-text">"Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Barakallah!"</p>
+          </div>
+          <div class="wish-card reveal reveal-d1">
+            <p class="wish-name">Siti Rahayu</p>
+            <p class="wish-text">"Selamat menempuh hidup baru. Semoga selalu bahagia bersama."</p>
+          </div>
+          <div class="wish-card reveal reveal-d2">
+            <p class="wish-name">Dian Pertiwi</p>
+            <p class="wish-text">"Doa terbaik selalu menyertai kalian berdua. Langgeng ya!"</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION SHARE WHATSAPP -->
+    <section id="share" aria-labelledby="share-title">
+      <div class="container">
+        <p class="section-label reveal">Bagikan</p>
+        <h2 id="share-title" class="section-title reveal reveal-d1">
+          Sebarkan <em>Kebahagiaan</em>
+        </h2>
+        <p class="section-body reveal reveal-d2">
+          Bantu kami menyebarkan undangan ini kepada keluarga dan sahabat.
+        </p>
+        <div class="reveal reveal-d3">
+          <a href="#" id="wa-share" class="wa-btn" aria-label="Bagikan via WhatsApp">
+            <!-- Icon WhatsApp SVG inline -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Bagikan via WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Lightbox galeri">
+    <button id="lightbox-close" aria-label="Tutup">&times;</button>
+    <button id="lightbox-prev" aria-label="Foto sebelumnya">&#8249;</button>
+    <img id="lightbox-img" src="" alt="Foto galeri diperbesar" />
+    <button id="lightbox-next" aria-label="Foto berikutnya">&#8250;</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-names">Andika &amp; Dewi</p>
+    <p>12 Juli 2026 &nbsp;·&nbsp; Jakarta</p>
+    <p style="margin-top:.75rem; font-size:.75rem">Dibuat dengan ❤ untuk momen istimewa kami</p>
+  </footer>
+
+  <script>
+    /* ============================================================
+       JS BAGIAN 1 — COVER: Buka undangan & sembunyikan cover
+       ============================================================ */
+    const cover   = document.getElementById('cover');
+    const navbar  = document.getElementById('navbar');
+    const musicBtn= document.getElementById('music-btn');
+    const openBtn = document.getElementById('open-invite');
+
+    openBtn.addEventListener('click', () => {
+      cover.classList.add('hidden');          // fade-out cover
+      navbar.classList.add('visible');        // tampilkan nav
+      musicBtn.classList.add('visible');      // tampilkan tombol musik
+      document.body.style.overflow = 'auto'; // aktifkan scroll
+      // Coba autoplay musik setelah user berinteraksi
+      tryPlayMusic();
+    });
+
+    // Body tidak bisa di-scroll selama cover tampil
+    document.body.style.overflow = 'hidden';
+
+    /* ============================================================
+       JS BAGIAN 2 — MUSIK: Play/pause background audio
+       ============================================================ */
+    const audio  = document.getElementById('bg-music');
+    let   isPlaying = false;
+
+    function tryPlayMusic() {
+      audio.play()
+        .then(() => {
+          isPlaying = true;
+          musicBtn.textContent = '🎵';
+          musicBtn.classList.add('playing');
+        })
+        .catch(() => { /* autoplay diblokir browser, user harus klik manual */ });
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        musicBtn.textContent = '🔇';
+        musicBtn.classList.remove('playing');
+      } else {
+        audio.play();
+        isPlaying = true;
+        musicBtn.textContent = '🎵';
+        musicBtn.classList.add('playing');
+      }
+    });
+
+    /* ============================================================
+       JS BAGIAN 3 — COUNTDOWN: Hitung mundur dinamis ke tanggal pernikahan
+       Ubah nilai WEDDING_DATE sesuai kebutuhan klien
+       ============================================================ */
+    const WEDDING_DATE = new Date('2026-07-12T08:00:00'); // ← UBAH TANGGAL DI SINI
+
+    function updateCountdown() {
+      const now  = new Date();
+      const diff = WEDDING_DATE - now;
+
+      if (diff <= 0) {
+        // Tampilkan pesan setelah hari H
+        document.getElementById('countdown-grid').innerHTML =
+          '<p style="color:var(--gold);font-family:var(--serif);font-size:1.8rem;font-style:italic;text-align:center;grid-column:1/-1">✦ Hari Istimewa Telah Tiba ✦</p>';
+        return;
+      }
+
+      const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      // Tambahkan leading zero jika < 10
+      const pad = n => String(n).padStart(2, '0');
+
+      document.getElementById('cd-days').textContent    = pad(days);
+      document.getElementById('cd-hours').textContent   = pad(hours);
+      document.getElementById('cd-minutes').textContent = pad(minutes);
+      document.getElementById('cd-seconds').textContent = pad(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000); // update setiap detik
+
+    /* ============================================================
+       JS BAGIAN 4 — INTERSECTION OBSERVER: Animasi scroll masuk
+       Semua elemen dengan class .reveal akan fade-in saat terlihat
+       ============================================================ */
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target); // stop observe setelah visible
+          }
+        });
+      },
+      { threshold: 0.15 } // trigger ketika 15% elemen terlihat
+    );
+
+    // Observe semua elemen .reveal
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ============================================================
+       JS BAGIAN 5 — LIGHTBOX GALERI: Klik foto untuk memperbesar
+       ============================================================ */
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox     = document.getElementById('lightbox');
+    const lbImg        = document.getElementById('lightbox-img');
+    const lbClose      = document.getElementById('lightbox-close');
+    const lbPrev       = document.getElementById('lightbox-prev');
+    const lbNext       = document.getElementById('lightbox-next');
+
+    // Kumpulkan URL semua foto galeri
+    const galleryUrls = Array.from(galleryItems)
+      .map(item => item.querySelector('img').src);
+    let currentLbIndex = 0;
+
+    function openLightbox(index) {
+      currentLbIndex = index;
+      lbImg.src = galleryUrls[index];
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Event listener untuk setiap item galeri
+    galleryItems.forEach((item, i) => {
+      item.addEventListener('click', () => openLightbox(i));
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+
+    // Navigasi prev/next lightbox
+    lbPrev.addEventListener('click', () => {
+      currentLbIndex = (currentLbIndex - 1 + galleryUrls.length) % galleryUrls.length;
+      lbImg.src = galleryUrls[currentLbIndex];
+    });
+    lbNext.addEventListener('click', () => {
+      currentLbIndex = (currentLbIndex + 1) % galleryUrls.length;
+      lbImg.src = galleryUrls[currentLbIndex];
+    });
+
+    // Tutup lightbox saat klik di luar gambar
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Navigasi keyboard (panah kiri/kanan, Escape)
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape')     closeLightbox();
+      if (e.key === 'ArrowLeft')  lbPrev.click();
+      if (e.key === 'ArrowRight') lbNext.click();
+    });
+
+    /* ============================================================
+       JS BAGIAN 6 — RSVP FORM: Validasi client-side + kirim ke backend
+       ============================================================ */
+    const rsvpForm = document.getElementById('rsvp-form');
+
+    rsvpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // — Ambil nilai field —
+      const name    = document.getElementById('rsvp-name').value.trim();
+      const phone   = document.getElementById('rsvp-phone').value.trim();
+      const attend  = document.getElementById('rsvp-attend').value;
+      const guests  = document.getElementById('rsvp-guests').value;
+      const message = document.getElementById('rsvp-message').value.trim();
+
+      // — Reset error state —
+      document.querySelectorAll('.form-error').forEach(el => el.classList.remove('show'));
+      document.querySelectorAll('.form-group input, .form-group select')
+        .forEach(el => el.classList.remove('error'));
+
+      let isValid = true;
+
+      // Validasi nama
+      if (!name) {
+        document.getElementById('err-name').classList.add('show');
+        document.getElementById('rsvp-name').classList.add('error');
+        isValid = false;
+      }
+      // Validasi konfirmasi kehadiran
+      if (!attend) {
+        document.getElementById('err-attend').classList.add('show');
+        document.getElementById('rsvp-attend').classList.add('error');
+        isValid = false;
+      }
+
+      if (!isValid) return; // hentikan jika validasi gagal
+
+      // — Kirim data ke backend PHP —
+      const payload = { name, phone, attend, guests, message };
+
+      try {
+        // Ganti URL dengan path file PHP backend Anda
+        // Contoh: '/backend/rsvp.php'
+        const response = await fetch('rsvp.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        // Jika backend tidak tersedia, kita anggap berhasil (demo mode)
+        const ok = response.ok || true; // hapus "|| true" saat backend sudah live
+
+        if (ok) {
+          // Tampilkan pesan sukses
+          rsvpForm.style.display = 'none';
+          document.getElementById('rsvp-success').style.display = 'block';
+
+          // Tambahkan ucapan baru ke list wishes (jika ada pesan)
+          if (message && attend === 'hadir') {
+            const card = document.createElement('div');
+            card.className = 'wish-card reveal visible';
+            card.innerHTML = `
+              <p class="wish-name">${escapeHtml(name)}</p>
+              <p class="wish-text">"${escapeHtml(message)}"</p>`;
+            document.getElementById('wishes-list').prepend(card);
+          }
+        }
+      } catch (err) {
+        // Fallback jika fetch gagal (misalnya mode offline / demo)
+        rsvpForm.style.display = 'none';
+        document.getElementById('rsvp-success').style.display = 'block';
+      }
+    });
+
+    /* Helper: escape karakter HTML untuk mencegah XSS */
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ============================================================
+       JS BAGIAN 7 — WHATSAPP SHARE: Generate URL share dinamis
+       ============================================================ */
+    document.getElementById('wa-share').addEventListener('click', (e) => {
+      e.preventDefault();
+      const url  = encodeURIComponent(window.location.href);
+      const text = encodeURIComponent(
+        '✦ Undangan Pernikahan ✦\nAndika & Dewi\nSabtu, 12 Juli 2026\n\nKami mengundang Anda untuk hadir di momen istimewa kami.\n\n'
+      );
+      window.open(`https://wa.me/?text=${text}${url}`, '_blank');
+    });
+
+    /* ============================================================
+       JS BAGIAN 8 — NAVBAR: Highlight link aktif saat scroll
+       ============================================================ */
+    const navLinks = document.querySelectorAll('#navbar a');
+    const sections = document.querySelectorAll('section[id]');
+
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(link => link.style.color = '');
+            const active = document.querySelector(`#navbar a[href="#${entry.target.id}"]`);
+            if (active) active.style.color = 'var(--gold)';
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+
+    sections.forEach(sec => navObserver.observe(sec));
+  </script>
+
+</body>
+</html>
